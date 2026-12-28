@@ -1,0 +1,929 @@
+{
+  "namespace": "PayPal",
+  "module": "PayPal",
+  "also": [
+    "Tests/Fixtures/payments_payment_v2.json",
+    "Tests/Fixtures/vault_payment_tokens_v3.json",
+    "Tests/Fixtures/billing_subscriptions_v1.json",
+    "Tests/Fixtures/catalogs_products_v1.json",
+    "Tests/Fixtures/invoicing_v2.json",
+    "Tests/Fixtures/customer_disputes_v1.json",
+    "Tests/Fixtures/customer_partner_referrals_v2.json",
+    "Tests/Fixtures/payments_payouts_batch_v1.json",
+    "Tests/Fixtures/reporting_transactions_v1.json",
+    "Tests/Fixtures/shipping_shipment_tracking_v1.json",
+    "Tests/Fixtures/notifications_webhooks_v1.json",
+    "Tests/Fixtures/payment-experience_web_experience_profiles_v1.json"
+  ],
+  "renames": {
+    "Tests/Fixtures/payments_payment_v2.json": {
+      "payee_base": "PaymentsPayeeBase",
+      "payee": "PaymentsPayee",
+      "supplementary_data": "PaymentsSupplementaryData",
+      "platform_fee": "PaymentsPlatformFee",
+      "payment_instruction": "PaymentsPaymentInstruction",
+      "seller_receivable_breakdown": "PaymentsSellerReceivableBreakdown",
+      "capture": "PaymentsCapture",
+      "refund": "PaymentsRefund",
+      "payment_method": "PaymentsPaymentMethod",
+      "payer_base": "PaymentsPayerBase"
+    },
+    "Tests/Fixtures/vault_payment_tokens_v3.json": {
+      "billing_cycle": "VaultBillingCycle",
+      "bin_details": "VaultBinDetails",
+      "card_brand": "VaultCardBrand",
+      "card_response": "VaultCardResponse",
+      "customer": "VaultCustomer",
+      "error": "VaultError",
+      "error_details": "VaultErrorDetails",
+      "link_description": "VaultLinkDescription",
+      "payment_source": "VaultPaymentSource",
+      "paypal_wallet_response": "VaultPaypalWalletResponse",
+      "phone_with_type": "VaultPhoneWithType"
+    },
+    "Tests/Fixtures/billing_subscriptions_v1.json": {
+      "amount_with_breakdown": "SubscriptionAmountWithBreakdown",
+      "billing_cycle": "SubscriptionBillingCycle",
+      "billing_cycle_list": "SubscriptionBillingCycleList",
+      "bin_details": "VaultBinDetails",
+      "card_attributes": "SubscriptionCardAttributes",
+      "card_attributes_response": "SubscriptionCardAttributesResponse",
+      "card_brand": "SubscriptionCardBrand",
+      "card_response": "SubscriptionCardResponse",
+      "customer": "SubscriptionCustomer",
+      "error_details": "VaultErrorDetails",
+      "frequency": "SubscriptionFrequency",
+      "link_description": "VaultLinkDescription",
+      "patch_request": "SubscriptionPatchRequest",
+      "payment_source": "SubscriptionPaymentSource",
+      "payment_source_response": "SubscriptionPaymentSourceResponse",
+      "phone_with_type": "VaultPhoneWithType",
+      "plan": "SubscriptionPlan",
+      "pricing_scheme": "SubscriptionPricingScheme",
+      "shipping_detail": "SubscriptionShippingDetail",
+      "shipping_option": "SubscriptionShippingOption",
+      "shipping_type": "SubscriptionShippingType",
+      "vault_response": "SubscriptionVaultResponse"
+    },
+    "Tests/Fixtures/catalogs_products_v1.json": {
+      "422": "Catalog422",
+      "error_details": "VaultErrorDetails",
+      "link_description": "VaultLinkDescription",
+      "link_description_list": "CatalogLinkDescriptionList",
+      "patch_request": "SubscriptionPatchRequest"
+    },
+    "Tests/Fixtures/invoicing_v2.json": {
+      "400": "Invoicing400",
+      "403": "Invoicing403",
+      "422": "Invoicing422",
+      "address_portable": "InvoicingAddressPortable",
+      "amount_with_breakdown": "InvoicingAmountWithBreakdown",
+      "error_details": "VaultErrorDetails",
+      "item": "InvoicingItem",
+      "link_description": "VaultLinkDescription",
+      "link_description_list": "InvoicingLinkDescriptionList",
+      "name": "InvoicingName",
+      "payment_method": "InvoicingPaymentMethod"
+    },
+    "Tests/Fixtures/customer_disputes_v1.json": {
+      "address_portable": "InvoicingAddressPortable",
+      "error": "DisputeError",
+      "error_details": "VaultErrorDetails",
+      "error_details-2": "DisputeErrorDetails2",
+      "error_details_list": "DisputeErrorDetailsList",
+      "link_description": "VaultLinkDescription",
+      "link_description_list": "CatalogLinkDescriptionList",
+      "patch_request": "SubscriptionPatchRequest"
+    },
+    "Tests/Fixtures/customer_partner_referrals_v2.json": {
+      "400": "Referral400",
+      "401": "Referral401",
+      "422": "Referral422",
+      "address_portable": "InvoicingAddressPortable",
+      "definitions-link_description_list": "ReferralLinkDescriptionList",
+      "document": "ReferralDocument",
+      "email": "ReferralEmail",
+      "error_details": "VaultErrorDetails",
+      "file_reference_list": "ReferralFileReferenceList",
+      "link_description": "VaultLinkDescription",
+      "product": "ReferralProduct"
+    },
+    "Tests/Fixtures/payments_payouts_batch_v1.json": {
+      "application_context": "PayoutApplicationContext",
+      "error": "DisputeError",
+      "error_details": "VaultErrorDetails",
+      "error_details-2": "DisputeErrorDetails2",
+      "error_details_list": "DisputeErrorDetailsList",
+      "link_description": "VaultLinkDescription",
+      "link_description_list": "CatalogLinkDescriptionList",
+      "name": "InvoicingName"
+    },
+    "Tests/Fixtures/reporting_transactions_v1.json": {
+      "error_details": "VaultErrorDetails",
+      "link_description": "VaultLinkDescription",
+      "name": "InvoicingName",
+      "transaction_info": "ReportingTransactionInfo"
+    },
+    "Tests/Fixtures/shipping_shipment_tracking_v1.json": {
+      "definitions-link_description_list": "TrackingLinkDescriptionList",
+      "error": "TrackingError",
+      "error_definitions-link_description_list": "TrackingErrorLinkDescriptionList",
+      "error_details": "VaultErrorDetails",
+      "error_details-2": "TrackingErrorDetails2",
+      "error_details_list": "TrackingErrorDetailsList",
+      "link_description": "VaultLinkDescription",
+      "link_description-2": "TrackingLinkDescription2",
+      "tracker": "TrackingTracker"
+    },
+    "Tests/Fixtures/notifications_webhooks_v1.json": {
+      "definitions-link_description_list": "CatalogLinkDescriptionList",
+      "error": "WebhookError",
+      "error_details": "VaultErrorDetails",
+      "error_details-2": "DisputeErrorDetails2",
+      "error_details_list": "DisputeErrorDetailsList",
+      "link_description": "VaultLinkDescription",
+      "link_description_list": "CatalogLinkDescriptionList",
+      "patch_request": "SubscriptionPatchRequest"
+    },
+    "Tests/Fixtures/payment-experience_web_experience_profiles_v1.json": {
+      "error": "WebProfileError",
+      "error_details": "VaultErrorDetails",
+      "error_details-2": "WebProfileErrorDetails2",
+      "error_details_list": "WebProfileErrorDetailsList",
+      "patch_request": "SubscriptionPatchRequest"
+    }
+  },
+  "omitted": [
+    "Authorization"
+  ],
+  "corrections": {
+    "servers": null,
+    "components": {
+      "securitySchemes": null,
+      "schemas": {
+        "email": {
+          "format": null
+        },
+        "account_id": {
+          "format": null
+        },
+        "phone_type": {
+          "x-enumDescriptions": null
+        },
+        "date_no_time": {
+          "format": null
+        },
+        "country_code": {
+          "format": null
+        },
+        "country_code-2": {
+          "format": null
+        },
+        "currency_code": {
+          "x-security-classification": null,
+          "format": null
+        },
+        "pricing_scheme": {
+          "properties": {
+            "pricing_model": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "email_address": {
+          "format": null
+        },
+        "date_time": {
+          "format": null
+        },
+        "language": {
+          "format": null
+        },
+        "card_type": {
+          "x-enumDescriptions": null
+        },
+        "enrolled": {
+          "x-enumDescriptions": null
+        },
+        "pares_status": {
+          "x-enumDescriptions": null
+        },
+        "store_in_vault_instruction": {
+          "x-enumDescriptions": null
+        },
+        "card_verification": {
+          "properties": {
+            "method": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "payee_payment_method_preference": {
+          "x-enumDescriptions": null
+        },
+        "liability_shift": {
+          "x-enumDescriptions": null
+        },
+        "patch": {
+          "properties": {
+            "op": {
+              "x-enumDescriptions": null
+            },
+            "value": {
+              "type": null
+            }
+          }
+        },
+        "VaultBillingCycle": {
+          "properties": {
+            "tenure_type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "VaultCardBrand": {
+          "x-enumDescriptions": null
+        },
+        "card_verification_details": {
+          "properties": {
+            "processor_response": {
+              "properties": {
+                "avs_code": {
+                  "x-enumDescriptions": null
+                },
+                "cvv_code": {
+                  "x-enumDescriptions": null
+                }
+              }
+            }
+          }
+        },
+        "card_verification_method": {
+          "x-enumDescriptions": null
+        },
+        "card_verification_status": {
+          "x-enumDescriptions": null
+        },
+        "experience_context": {
+          "properties": {
+            "shipping_preference": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "payment_token_status": {
+          "x-enumDescriptions": null
+        },
+        "token_id_request": {
+          "properties": {
+            "type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "vault_instruction": {
+          "x-enumDescriptions": null
+        },
+        "wallet_base": {
+          "properties": {
+            "usage_pattern": {
+              "x-enumDescriptions": null
+            },
+            "shipping": {
+              "properties": {
+                "type": {
+                  "x-enumDescriptions": null
+                }
+              }
+            },
+            "usage_type": {
+              "x-enumDescriptions": null
+            },
+            "customer_type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "application_context": {
+          "properties": {
+            "shipping_preference": {
+              "x-enumDescriptions": null
+            },
+            "user_action": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "SubscriptionBillingCycle": {
+          "properties": {
+            "tenure_type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "SubscriptionCardBrand": {
+          "x-enumDescriptions": null
+        },
+        "cycle_execution": {
+          "properties": {
+            "tenure_type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "failed_payment_details": {
+          "properties": {
+            "reason_code": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "SubscriptionFrequency": {
+          "properties": {
+            "interval_unit": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "payment_preferences": {
+          "properties": {
+            "setup_fee_failure_action": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "payment_preferences_override": {
+          "properties": {
+            "setup_fee_failure_action": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "percentage": {
+          "format": null
+        },
+        "SubscriptionPlan": {
+          "properties": {
+            "status": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "plan_request_POST": {
+          "properties": {
+            "status": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "SubscriptionPricingScheme": {
+          "properties": {
+            "pricing_model": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "SubscriptionShippingDetail": {
+          "properties": {
+            "type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "SubscriptionShippingType": {
+          "x-enumDescriptions": null
+        },
+        "subscription_capture_request": {
+          "properties": {
+            "capture_type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "subscription_revise_request": {
+          "properties": {
+            "application_context": {
+              "properties": {
+                "shipping_preference": {
+                  "x-enumDescriptions": null
+                }
+              }
+            }
+          }
+        },
+        "subscription_status": {
+          "properties": {
+            "status": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "transaction": {
+          "properties": {
+            "status": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "SubscriptionVaultResponse": {
+          "properties": {
+            "status": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "product": {
+          "properties": {
+            "type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "product_category": {
+          "x-enumDescriptions": null
+        },
+        "product_request_POST": {
+          "properties": {
+            "type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "connection": {
+          "properties": {
+            "last_sync_status": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "invoice_creation_flow": {
+          "x-enumDescriptions": null
+        },
+        "invoice_status": {
+          "x-enumDescriptions": null
+        },
+        "InvoicingPaymentMethod": {
+          "x-enumDescriptions": null
+        },
+        "payment_term_type": {
+          "x-enumDescriptions": null
+        },
+        "payment_type": {
+          "x-enumDescriptions": null
+        },
+        "template_item_field": {
+          "x-enumDescriptions": null
+        },
+        "template_subtotal_field": {
+          "x-enumDescriptions": null
+        },
+        "unit_of_measure": {
+          "x-enumDescriptions": null
+        },
+        "accept_claim_type": {
+          "x-enumDescriptions": null
+        },
+        "acknowledgement_type": {
+          "x-enumDescriptions": null
+        },
+        "action_info": {
+          "properties": {
+            "action": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "adjudicate": {
+          "properties": {
+            "adjudication_outcome": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "adjudication_reason": {
+          "x-enumDescriptions": null
+        },
+        "adjudication_type": {
+          "x-enumDescriptions": null
+        },
+        "cancellation_details": {
+          "properties": {
+            "cancellation_mode": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "credit_not_processed": {
+          "properties": {
+            "issue_type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "cryptocurrency_symbol": {
+          "x-enumDescriptions": null
+        },
+        "definitions-sub_reasons": {
+          "x-enumDescriptions": null
+        },
+        "dispute_channel": {
+          "x-enumDescriptions": null
+        },
+        "dispute_lifecycle_stage": {
+          "x-enumDescriptions": null
+        },
+        "dispute_outcome": {
+          "properties": {
+            "outcome_code": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "dispute_reason": {
+          "x-enumDescriptions": null
+        },
+        "dispute_source": {
+          "x-enumDescriptions": null
+        },
+        "dispute_state": {
+          "x-enumDescriptions": null
+        },
+        "evidence": {
+          "properties": {
+            "evidence_type": {
+              "x-enumDescriptions": null
+            },
+            "source": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "fund_movement": {
+          "properties": {
+            "party": {
+              "x-enumDescriptions": null
+            },
+            "type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "fund_movement_reason": {
+          "x-enumDescriptions": null
+        },
+        "item_type": {
+          "x-enumDescriptions": null
+        },
+        "merchandize_dispute_properties": {
+          "properties": {
+            "issue_type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "merchant_contacted_mode": {
+          "x-enumDescriptions": null
+        },
+        "merchant_contacted_outcome": {
+          "x-enumDescriptions": null
+        },
+        "message": {
+          "properties": {
+            "posted_by": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "money_movement": {
+          "properties": {
+            "affected_party": {
+              "x-enumDescriptions": null
+            },
+            "type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "money_movement_reason": {
+          "x-enumDescriptions": null
+        },
+        "offer_history": {
+          "properties": {
+            "actor": {
+              "x-enumDescriptions": null
+            },
+            "event_type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "offer_type": {
+          "x-enumDescriptions": null
+        },
+        "payment_by_other_means": {
+          "properties": {
+            "payment_method": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "product_details": {
+          "properties": {
+            "product_received": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "require_evidence": {
+          "properties": {
+            "action": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "return_details": {
+          "properties": {
+            "mode": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "service_details": {
+          "properties": {
+            "service_started": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "status": {
+          "x-enumDescriptions": null
+        },
+        "sub_reasons": {
+          "x-enumDescriptions": null
+        },
+        "supporting_info": {
+          "properties": {
+            "source": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "tracking_info": {
+          "properties": {
+            "carrier_name": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "transaction_info": {
+          "properties": {
+            "transaction_status": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "bank": {
+          "properties": {
+            "account_type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "business_address_type": {
+          "x-enumDescriptions": null
+        },
+        "business_document_type": {
+          "x-enumDescriptions": null
+        },
+        "business_name_type": {
+          "x-enumDescriptions": null
+        },
+        "business_phone_type": {
+          "x-enumDescriptions": null
+        },
+        "business_sub_type": {
+          "x-enumDescriptions": null
+        },
+        "business_type": {
+          "x-enumDescriptions": null
+        },
+        "capabilities": {
+          "x-enumDescriptions": null
+        },
+        "currency_code-2": {
+          "format": null
+        },
+        "ReferralEmail": {
+          "properties": {
+            "type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "identifier": {
+          "properties": {
+            "type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "individual_owner_type": {
+          "x-enumDescriptions": null
+        },
+        "legal_consent": {
+          "properties": {
+            "type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "operation": {
+          "properties": {
+            "operation": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "person_address_type": {
+          "x-enumDescriptions": null
+        },
+        "person_document_type": {
+          "x-enumDescriptions": null
+        },
+        "person_name_type": {
+          "x-enumDescriptions": null
+        },
+        "ReferralProduct": {
+          "x-enumDescriptions": null
+        },
+        "purpose_code_enum": {
+          "x-enumDescriptions": null
+        },
+        "rest_api_integration": {
+          "properties": {
+            "integration_method": {
+              "x-enumDescriptions": null
+            },
+            "integration_type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "rest_endpoint_features_enum": {
+          "x-enumDescriptions": null
+        },
+        "signup_mode": {
+          "x-enumDescriptions": null
+        },
+        "transfer_method": {
+          "properties": {
+            "transfer_method_type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "batch_enum": {
+          "x-enumDescriptions": null
+        },
+        "funding_source": {
+          "x-enumDescriptions": null
+        },
+        "purpose_enum": {
+          "x-enumDescriptions": null
+        },
+        "recipient_enum": {
+          "x-enumDescriptions": null
+        },
+        "recipient_wallet_enum": {
+          "x-enumDescriptions": null
+        },
+        "transaction_enum": {
+          "x-enumDescriptions": null
+        },
+        "ReportingTransactionInfo": {
+          "properties": {
+            "paypal_reference_id_type": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "carrier": {
+          "x-enumDescriptions": null
+        },
+        "TrackingTracker": {
+          "properties": {
+            "shipment_direction": {
+              "x-enumDescriptions": null
+            },
+            "shipment_uploader": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "tracking_number_type": {
+          "x-enumDescriptions": null
+        },
+        "tracking_status": {
+          "x-enumDescriptions": null
+        },
+        "flow_config": {
+          "properties": {
+            "landing_page_type": {
+              "x-enumDescriptions": null
+            },
+            "user_action": {
+              "x-enumDescriptions": null
+            },
+            "return_uri_http_method": {
+              "x-enumDescriptions": null
+            }
+          }
+        },
+        "payment_reference": {
+          "properties": {
+            "payment_id": {
+              "minLength": 1,
+              "maxLength": 22
+            }
+          }
+        },
+        "refund_reference": {
+          "properties": {
+            "refund_id": {
+              "minLength": 1,
+              "maxLength": 22
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/v2/invoicing/invoices/{invoice_id}/generate-qr-code": {
+        "post": {
+          "responses": {
+            "200": {
+              "content": {
+                "application/octet-stream": {
+                  "schema": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "steps": {
+    "/v1/billing/plans/{id}": "plan",
+    "/v1/billing/subscriptions/{id}": "subscription",
+    "/v1/customer/disputes/{id}": "dispute",
+    "/v1/payment-experience/web-profiles/{id}": "webProfile",
+    "/v1/payments/payouts/{id}": "payout",
+    "/v1/shipping/trackers/{id}": "tracker",
+    "/v2/checkout/orders/{id}": "order",
+    "/v2/invoicing/accounting-sync/invoices/{id}": "invoice",
+    "/v2/invoicing/invoices/{invoice_id}/payments/{transaction_id}": "payment",
+    "/v2/invoicing/invoices/{invoice_id}/refunds/{transaction_id}": "refund",
+    "/v3/vault/payment-tokens/{id}": "paymentToken",
+    "/v3/vault/setup-tokens/{id}": "setupToken"
+  },
+  "operations": {
+    "GET /v1/billing/plans": "list",
+    "GET /v1/billing/subscriptions/{id}/transactions": "list",
+    "GET /v1/catalogs/products": "list",
+    "GET /v1/customer/disputes": "list",
+    "GET /v1/notifications/webhooks": "list",
+    "GET /v1/notifications/webhooks/{webhook_id}/event-types": "list",
+    "GET /v1/notifications/webhooks-event-types": "list",
+    "GET /v1/notifications/webhooks-events": "list",
+    "GET /v1/notifications/webhooks-lookup": "list",
+    "GET /v2/invoicing/invoices": "list",
+    "GET /v2/invoicing/templates": "list",
+    "GET /v3/vault/payment-tokens": "list",
+    "GET /v1/shipping/trackers": "list",
+    "GET /v1/reporting/transactions": "list",
+    "GET /v2/invoicing/accounting-sync/invoices/{id}/connections": "list",
+    "GET /v2/invoicing/accounting-sync/merchant/connections": "list",
+    "POST /v2/invoicing/search-invoices": "search",
+    "POST /v1/notifications/verify-webhook-signature": "verify",
+    "POST /v1/notifications/simulate-event": "simulate",
+    "POST /v2/invoicing/generate-next-invoice-number": "generate",
+    "POST /v2/payments/find-eligible-methods": "find"
+  },
+  "types": {
+    "authorization-2": "AuthorizationDetails",
+    "capture-2": "CaptureDetails",
+    "payment_instruction-2": "RefundPaymentInstruction",
+    "phone-3": "PhoneNumber",
+    "three_d_secure_authentication_response-2": "VaultThreeDSecureAuthentication",
+    "link_description-2": "RequestLink",
+    "link_schema-2": "RequestLinkSchema",
+    "definitions-payment_source": "PaymentSourceRequest",
+    "DisputeErrorDetails2": "DisputeErrorDetail",
+    "TrackingErrorDetails2": "TrackingErrorDetail",
+    "TrackingLinkDescription2": "TrackingRequestLink"
+  }
+}

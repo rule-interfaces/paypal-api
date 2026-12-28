@@ -1,0 +1,200 @@
+import Coder_Macros
+public import JSON
+public import JSON_Macros
+
+extension PayPal {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ApplePayPaymentTokenResponse: Hashable, Sendable, JSON.Coded {
+        public var card: PayPal.ApplePayPaymentTokenResponse.Card?
+
+        public init(card: PayPal.ApplePayPaymentTokenResponse.Card? = nil) {
+            self.card = card
+        }
+    }
+}
+
+extension PayPal.ApplePayPaymentTokenResponse.Card.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "CREDIT": .credit
+            case "DEBIT": .debit
+            case "PREPAID": .prepaid
+            case "STORE": .store
+            case "UNKNOWN": .unknown
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .credit: "CREDIT"
+        case .debit: "DEBIT"
+        case .prepaid: "PREPAID"
+        case .store: "STORE"
+        case .unknown: "UNKNOWN"
+        case .other(let value): value
+        }
+    }
+}
+
+extension PayPal.ApplePayPaymentTokenResponse.Card.Brand {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "VISA": .visa
+            case "MASTERCARD": .mastercard
+            case "DISCOVER": .discover
+            case "AMEX": .amex
+            case "SOLO": .solo
+            case "JCB": .jcb
+            case "STAR": .star
+            case "DELTA": .delta
+            case "SWITCH": .`switch`
+            case "MAESTRO": .maestro
+            case "CB_NATIONALE": .cbNationale
+            case "CONFIGOGA": .configoga
+            case "CONFIDIS": .confidis
+            case "ELECTRON": .electron
+            case "CETELEM": .cetelem
+            case "CHINA_UNION_PAY": .chinaUnionPay
+            case "DINERS": .diners
+            case "ELO": .elo
+            case "HIPER": .hiper
+            case "HIPERCARD": .hipercard
+            case "RUPAY": .rupay
+            case "GE": .ge
+            case "SYNCHRONY": .synchrony
+            case "EFTPOS": .eftpos
+            case "UNKNOWN": .unknown
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .visa: "VISA"
+        case .mastercard: "MASTERCARD"
+        case .discover: "DISCOVER"
+        case .amex: "AMEX"
+        case .solo: "SOLO"
+        case .jcb: "JCB"
+        case .star: "STAR"
+        case .delta: "DELTA"
+        case .`switch`: "SWITCH"
+        case .maestro: "MAESTRO"
+        case .cbNationale: "CB_NATIONALE"
+        case .configoga: "CONFIGOGA"
+        case .confidis: "CONFIDIS"
+        case .electron: "ELECTRON"
+        case .cetelem: "CETELEM"
+        case .chinaUnionPay: "CHINA_UNION_PAY"
+        case .diners: "DINERS"
+        case .elo: "ELO"
+        case .hiper: "HIPER"
+        case .hipercard: "HIPERCARD"
+        case .rupay: "RUPAY"
+        case .ge: "GE"
+        case .synchrony: "SYNCHRONY"
+        case .eftpos: "EFTPOS"
+        case .unknown: "UNKNOWN"
+        case .other(let value): value
+        }
+    }
+}
+
+extension PayPal.ApplePayPaymentTokenResponse.Card {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case credit
+        case debit
+        case prepaid
+        case store
+        case unknown
+        case other(String)
+    }
+}
+
+extension PayPal.ApplePayPaymentTokenResponse.Card {
+    public enum Brand: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case visa
+        case mastercard
+        case discover
+        case amex
+        case solo
+        case jcb
+        case star
+        case delta
+        case `switch`
+        case maestro
+        case cbNationale
+        case configoga
+        case confidis
+        case electron
+        case cetelem
+        case chinaUnionPay
+        case diners
+        case elo
+        case hiper
+        case hipercard
+        case rupay
+        case ge
+        case synchrony
+        case eftpos
+        case unknown
+        case other(String)
+    }
+}
+
+extension PayPal.ApplePayPaymentTokenResponse.Card {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct BillingAddress: Hashable, Sendable, JSON.Coded {
+        public var countryCode: String
+        @Named("address_line_1")
+        public var addressLine1: String?
+        @Named("address_line_2")
+        public var addressLine2: String?
+        @Named("admin_area_2")
+        public var adminArea2: String?
+        @Named("admin_area_1")
+        public var adminArea1: String?
+        public var postalCode: String?
+
+        public init(countryCode: String, addressLine1: String? = nil, addressLine2: String? = nil, adminArea2: String? = nil, adminArea1: String? = nil, postalCode: String? = nil) {
+            self.countryCode = countryCode
+            self.addressLine1 = addressLine1
+            self.addressLine2 = addressLine2
+            self.adminArea2 = adminArea2
+            self.adminArea1 = adminArea1
+            self.postalCode = postalCode
+        }
+    }
+}
+
+extension PayPal.ApplePayPaymentTokenResponse {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Card: Hashable, Sendable, JSON.Coded {
+        public var name: String?
+        public var lastDigits: String?
+        public var type: PayPal.ApplePayPaymentTokenResponse.Card.TypeValue?
+        public var brand: PayPal.ApplePayPaymentTokenResponse.Card.Brand?
+        public var billingAddress: PayPal.ApplePayPaymentTokenResponse.Card.BillingAddress?
+
+        public init(
+            name: String? = nil,
+            lastDigits: String? = nil,
+            type: PayPal.ApplePayPaymentTokenResponse.Card.TypeValue? = nil,
+            brand: PayPal.ApplePayPaymentTokenResponse.Card.Brand? = nil,
+            billingAddress: PayPal.ApplePayPaymentTokenResponse.Card.BillingAddress? = nil
+        ) {
+            self.name = name
+            self.lastDigits = lastDigits
+            self.type = type
+            self.brand = brand
+            self.billingAddress = billingAddress
+        }
+    }
+}
