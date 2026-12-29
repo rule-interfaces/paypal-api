@@ -12,13 +12,13 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "PayPal", targets: ["PayPal"]),
-        .library(name: "PayPal HTTP Client", targets: ["PayPal HTTP Client"]),
-        .library(name: "PayPal Test Support", targets: ["PayPal Test Support"]),
+        .library(name: "Pay Pal", targets: ["Pay Pal"]),
+        .library(name: "Pay Pal HTTP Client", targets: ["Pay Pal HTTP Client"]),
+        .library(name: "Pay Pal Test Support", targets: ["Pay Pal Test Support"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "PayPal HTTP Client: the sandbox and live addresses and the access token over http-client"),
-        .trait(name: "Generator", description: "PayPal Generator: writes the Generated folders from the pinned descriptions"),
+        .trait(name: "HTTPClient", description: "Pay Pal HTTP Client: the sandbox and live addresses and the access token over http-client"),
+        .trait(name: "Generator", description: "Pay Pal Generator: writes the Generated folders from the pinned descriptions"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
@@ -45,7 +45,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "PayPal Types 1",
+            name: "Pay Pal Types 1",
             dependencies: [
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -58,9 +58,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "PayPal Types",
+            name: "Pay Pal Types",
             dependencies: [
-                .target(name: "PayPal Types 1"),
+                .target(name: "Pay Pal Types 1"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -77,10 +77,10 @@ let package = Package(
             ]
         ),
         .target(
-            name: "PayPal",
+            name: "Pay Pal",
             dependencies: [
-                .target(name: "PayPal Types"),
-                .target(name: "PayPal Types 1"),
+                .target(name: "Pay Pal Types"),
+                .target(name: "Pay Pal Types 1"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
@@ -104,9 +104,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "PayPal HTTP Client",
+            name: "Pay Pal HTTP Client",
             dependencies: [
-                .target(name: "PayPal"),
+                .target(name: "Pay Pal"),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
@@ -116,23 +116,23 @@ let package = Package(
             ]
         ),
         .target(
-            name: "PayPal Test Support",
+            name: "Pay Pal Test Support",
             dependencies: [
-                .target(name: "PayPal")
+                .target(name: "Pay Pal")
             ]
         ),
         .executableTarget(
-            name: "PayPal Generator",
+            name: "Pay Pal Generator",
             dependencies: [
                 .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"]))
             ]
         ),
         .testTarget(
-            name: "PayPal Tests",
+            name: "Pay Pal Tests",
             dependencies: [
-                .target(name: "PayPal"),
-                .target(name: "PayPal HTTP Client"),
-                .target(name: "PayPal Test Support"),
+                .target(name: "Pay Pal"),
+                .target(name: "Pay Pal HTTP Client"),
+                .target(name: "Pay Pal Test Support"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
@@ -144,10 +144,10 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "PayPal Test Support Tests",
+            name: "Pay Pal Test Support Tests",
             dependencies: [
-                .target(name: "PayPal"),
-                .target(name: "PayPal Test Support"),
+                .target(name: "Pay Pal"),
+                .target(name: "Pay Pal Test Support"),
             ]
         ),
     ],

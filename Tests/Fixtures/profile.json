@@ -1,6 +1,7 @@
 {
   "namespace": "PayPal",
-  "module": "PayPal",
+  "module": "Pay Pal",
+  "typesModule": "Pay Pal Types",
   "also": [
     "Tests/Fixtures/payments_payment_v2.json",
     "Tests/Fixtures/vault_payment_tokens_v3.json",
