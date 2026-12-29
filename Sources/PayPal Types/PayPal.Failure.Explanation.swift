@@ -34,17 +34,6 @@ extension PayPal.Failure {
 }
 
 extension PayPal.Failure.Explanation {
-    @Coded(keys: .snake, nulls: .omitted)
-    @frozen public struct Detail: JSON.Coded, Hashable, Sendable {
-        public var issue: String?
-
-        public init(issue: String? = nil) {
-            self.issue = issue
-        }
-    }
-}
-
-extension PayPal.Failure.Explanation {
     public var code: String? { name ?? error }
 
     public var reason: String? { message ?? errorDescription }
