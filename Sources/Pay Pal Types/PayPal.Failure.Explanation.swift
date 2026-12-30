@@ -2,34 +2,20 @@ import Coder_Macros
 public import JSON
 public import JSON_Macros
 public import Pay_Pal_Types_1
+public import Product_Macro
 
 extension PayPal.Failure {
     @Coded(keys: .snake, nulls: .omitted)
+    @Memberwise
     @frozen public struct Explanation: JSON.Coded, Hashable, Sendable {
         public var name: String?
         public var message: String?
         public var details: [PayPal.Failure.Explanation.Detail]?
         @Named("debug_id")
-        public var trace: String?
+        public var trace: String? = nil
         public var error: String?
         @Named("error_description")
-        public var errorDescription: String?
-
-        public init(
-            name: String? = nil,
-            message: String? = nil,
-            details: [PayPal.Failure.Explanation.Detail]? = nil,
-            trace: String? = nil,
-            error: String? = nil,
-            errorDescription: String? = nil
-        ) {
-            self.name = name
-            self.message = message
-            self.details = details
-            self.trace = trace
-            self.error = error
-            self.errorDescription = errorDescription
-        }
+        public var errorDescription: String? = nil
     }
 }
 

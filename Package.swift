@@ -42,6 +42,7 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Command", condition: .when(traits: ["Generator"]))]
         ),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -74,6 +75,7 @@ let package = Package(
                 .product(name: "JSON IETF RFC 3339", package: "json"),
                 .product(name: "JSON IETF RFC 3986", package: "json"),
                 .product(name: "JSON Macros", package: "json"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(
