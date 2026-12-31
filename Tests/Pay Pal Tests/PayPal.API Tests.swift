@@ -94,4 +94,21 @@ extension `PayPal.API Tests` {
 
         #expect(try PayPal.Failure.refusal.parse(&response) == failure)
     }
+
+    @Test
+    func `a transport that fails gives unreachable`() async {
+        struct Offline: Swift.Error {}
+        let api = PayPal.API(sending: { _ async throws(Offline) -> HTTP.Router.Response in throw Offline() })
+
+        await #expect(throws: PayPal.Failure.unreachable) {
+            _ = try await PayPal.Path(api).v1.catalogs.products.list()
+        }
+    }
+
+    @Test
+    func `a reply that cannot be read gives unreadable`() async {
+        await #expect(throws: PayPal.Failure.unreadable) {
+            _ = try await Self.answering(.ok, "Bad Gateway").v1.catalogs.products.list()
+        }
+    }
 }
