@@ -1,12 +1,14 @@
 # Notice
 
 The thirteen `*.json` files of PayPal's description in this folder are copied from
-https://github.com/paypal/paypal-rest-api-specifications at commit `1d6f9b9ef2c04cac3e06762addbcb02c5cf93a01`
-(committed 10 December 2026), from its folder `openapi`, where they have the same names. They were copied on
-28 December 2026; it was then the newest commit there. They are licensed under the Apache License 2.0, the text of
-which is in `LICENSE`, unchanged from that commit. PayPal's repository holds no notice file.
+https://github.com/paypal/paypal-rest-api-specifications, from its folder `openapi` on `main`, where they have the
+same names. The weekly update
+(`.github/workflows/update.yml`) copies them again, from the addresses in `source.json`, so the history of each file
+says when its copy was made. They are licensed under the Apache License 2.0, the text of which is
+in `LICENSE`, unchanged from that repository; the update stops when that text changes. PayPal's repository holds no
+notice file.
 
-The files were not changed: each is byte-identical to the one at that commit. `profile.json` and `record*.json` are ours.
+The files are not changed by us. `profile.json` and `record*.json` are ours.
 
 ## How they are joined
 

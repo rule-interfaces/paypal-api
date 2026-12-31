@@ -1,0 +1,59 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/billing_subscriptions_v1.json",
+    "file": "Tests/Fixtures/billing_subscriptions_v1.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/catalogs_products_v1.json",
+    "file": "Tests/Fixtures/catalogs_products_v1.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/checkout_orders_v2.json",
+    "file": "Tests/Fixtures/checkout_orders_v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/customer_disputes_v1.json",
+    "file": "Tests/Fixtures/customer_disputes_v1.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/customer_partner_referrals_v2.json",
+    "file": "Tests/Fixtures/customer_partner_referrals_v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/invoicing_v2.json",
+    "file": "Tests/Fixtures/invoicing_v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/notifications_webhooks_v1.json",
+    "file": "Tests/Fixtures/notifications_webhooks_v1.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/payment-experience_web_experience_profiles_v1.json",
+    "file": "Tests/Fixtures/payment-experience_web_experience_profiles_v1.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/payments_payment_v2.json",
+    "file": "Tests/Fixtures/payments_payment_v2.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/payments_payouts_batch_v1.json",
+    "file": "Tests/Fixtures/payments_payouts_batch_v1.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/reporting_transactions_v1.json",
+    "file": "Tests/Fixtures/reporting_transactions_v1.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/shipping_shipment_tracking_v1.json",
+    "file": "Tests/Fixtures/shipping_shipment_tracking_v1.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/openapi/vault_payment_tokens_v3.json",
+    "file": "Tests/Fixtures/vault_payment_tokens_v3.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/paypal/paypal-rest-api-specifications/main/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
