@@ -37,7 +37,7 @@ extension PayPalContracts.API.V2.Payments.Refunds {
 }
 
 extension PayPalContracts.API.V2.Payments.Refunds.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var payPalAuthAssertion: String?
 
         public init(payPalAuthAssertion: String? = nil) {

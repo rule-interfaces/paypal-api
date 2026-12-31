@@ -15,11 +15,12 @@ extension PayPal.Path.V2.Checkout {
 }
 
 extension PayPal.Path.V2.Checkout.Order {
-    public func get(
-        _ query: PayPalContracts.API.V2.Checkout.Orders.Request.GetQuery,
-        _ headers: PayPalContracts.API.V2.Checkout.Orders.Request.GetHeaders
-    ) async throws(PayPal.Failure) -> PayPal.Order {
-        try await self.contract.v2.checkout.orders.get(id: self.id, query, headers)
+    public func get(fields: String? = nil, payPalAuthAssertion: String? = nil) async throws(PayPal.Failure) -> PayPal.Order {
+        try await self.contract.v2.checkout.orders.get(
+            id: self.id,
+            PayPalContracts.API.V2.Checkout.Orders.Request.GetQuery(fields: fields),
+            PayPalContracts.API.V2.Checkout.Orders.Request.GetHeaders(payPalAuthAssertion: payPalAuthAssertion)
+        )
     }
 
     public func update(_ headers: PayPalContracts.API.V2.Checkout.Orders.Request.UpdateHeaders, _ request: [PayPal.Patch]) async throws(PayPal.Failure) {
@@ -27,51 +28,138 @@ extension PayPal.Path.V2.Checkout.Order {
     }
 
     public func confirmPaymentSource(
-        _ headers: PayPalContracts.API.V2.Checkout.Orders.Request.ConfirmPaymentSourceHeaders,
-        _ request: PayPalContracts.API.V2.Checkout.Orders.Request.ConfirmPaymentSource
+        paymentSource: PayPal.Indirect<PayPal.PaymentSource>,
+        applicationContext: PayPal.OrderConfirmApplicationContext? = nil,
+        payPalClientMetadataId: String? = nil,
+        payPalAuthAssertion: String? = nil,
+        prefer: String? = nil
     ) async throws(PayPal.Failure) -> PayPal.Order {
-        try await self.contract.v2.checkout.orders.confirmPaymentSource(id: self.id, headers, request)
+        try await self.contract.v2.checkout.orders.confirmPaymentSource(
+            id: self.id,
+            PayPalContracts.API.V2.Checkout.Orders.Request.ConfirmPaymentSourceHeaders(payPalClientMetadataId: payPalClientMetadataId, payPalAuthAssertion: payPalAuthAssertion, prefer: prefer),
+            PayPalContracts.API.V2.Checkout.Orders.Request.ConfirmPaymentSource(paymentSource: paymentSource, applicationContext: applicationContext)
+        )
     }
 
     public func authorize(
-        _ headers: PayPalContracts.API.V2.Checkout.Orders.Request.AuthorizeHeaders,
-        _ request: PayPalContracts.API.V2.Checkout.Orders.Request.Authorize
+        paymentSource: PayPal.Indirect<PayPal.PaymentSource>? = nil,
+        payPalRequestId: String? = nil,
+        prefer: String? = nil,
+        payPalClientMetadataId: String? = nil,
+        payPalAuthAssertion: String? = nil
     ) async throws(PayPal.Failure) -> PayPal.OrderAuthorizeResponse {
-        try await self.contract.v2.checkout.orders.authorize(id: self.id, headers, request).body
+        try await self.contract.v2.checkout.orders.authorize(
+            id: self.id,
+            PayPalContracts.API.V2.Checkout.Orders.Request.AuthorizeHeaders(
+                payPalRequestId: payPalRequestId,
+                prefer: prefer,
+                payPalClientMetadataId: payPalClientMetadataId,
+                payPalAuthAssertion: payPalAuthAssertion
+            ),
+            PayPalContracts.API.V2.Checkout.Orders.Request.Authorize(paymentSource: paymentSource)
+        ).body
     }
 
     public func capture(
-        _ headers: PayPalContracts.API.V2.Checkout.Orders.Request.CaptureHeaders,
-        _ request: PayPalContracts.API.V2.Checkout.Orders.Request.Capture
+        paymentSource: PayPal.Indirect<PayPalContracts.API.V2.Checkout.Orders.Request.Capture.PaymentSource>? = nil,
+        payPalRequestId: String? = nil,
+        prefer: String? = nil,
+        payPalClientMetadataId: String? = nil,
+        payPalAuthAssertion: String? = nil
     ) async throws(PayPal.Failure) -> PayPal.Order {
-        try await self.contract.v2.checkout.orders.capture(id: self.id, headers, request).body
+        try await self.contract.v2.checkout.orders.capture(
+            id: self.id,
+            PayPalContracts.API.V2.Checkout.Orders.Request.CaptureHeaders(
+                payPalRequestId: payPalRequestId,
+                prefer: prefer,
+                payPalClientMetadataId: payPalClientMetadataId,
+                payPalAuthAssertion: payPalAuthAssertion
+            ),
+            PayPalContracts.API.V2.Checkout.Orders.Request.Capture(paymentSource: paymentSource)
+        ).body
     }
 
     public func track(
-        _ headers: PayPalContracts.API.V2.Checkout.Orders.Request.TrackHeaders,
-        _ request: PayPalContracts.API.V2.Checkout.Orders.Request.Track
+        trackingNumber: String,
+        carrier: String,
+        captureId: String,
+        carrierNameOther: String? = nil,
+        notifyPayer: Bool? = nil,
+        items: [PayPal.TrackerItem]? = nil,
+        payPalAuthAssertion: String? = nil
     ) async throws(PayPal.Failure) -> PayPal.Order {
-        try await self.contract.v2.checkout.orders.track(id: self.id, headers, request).body
+        try await self.contract.v2.checkout.orders.track(
+            id: self.id,
+            PayPalContracts.API.V2.Checkout.Orders.Request.TrackHeaders(payPalAuthAssertion: payPalAuthAssertion),
+            PayPalContracts.API.V2.Checkout.Orders.Request.Track(
+                trackingNumber: trackingNumber,
+                carrier: carrier,
+                captureId: captureId,
+                carrierNameOther: carrierNameOther,
+                notifyPayer: notifyPayer,
+                items: items
+            )
+        ).body
     }
 
     public func authorizeReply(
-        _ headers: PayPalContracts.API.V2.Checkout.Orders.Request.AuthorizeHeaders,
-        _ request: PayPalContracts.API.V2.Checkout.Orders.Request.Authorize
+        paymentSource: PayPal.Indirect<PayPal.PaymentSource>? = nil,
+        payPalRequestId: String? = nil,
+        prefer: String? = nil,
+        payPalClientMetadataId: String? = nil,
+        payPalAuthAssertion: String? = nil
     ) async throws(PayPal.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, PayPal.OrderAuthorizeResponse> {
-        try await self.contract.v2.checkout.orders.authorize(id: self.id, headers, request)
+        try await self.contract.v2.checkout.orders.authorize(
+            id: self.id,
+            PayPalContracts.API.V2.Checkout.Orders.Request.AuthorizeHeaders(
+                payPalRequestId: payPalRequestId,
+                prefer: prefer,
+                payPalClientMetadataId: payPalClientMetadataId,
+                payPalAuthAssertion: payPalAuthAssertion
+            ),
+            PayPalContracts.API.V2.Checkout.Orders.Request.Authorize(paymentSource: paymentSource)
+        )
     }
 
     public func captureReply(
-        _ headers: PayPalContracts.API.V2.Checkout.Orders.Request.CaptureHeaders,
-        _ request: PayPalContracts.API.V2.Checkout.Orders.Request.Capture
+        paymentSource: PayPal.Indirect<PayPalContracts.API.V2.Checkout.Orders.Request.Capture.PaymentSource>? = nil,
+        payPalRequestId: String? = nil,
+        prefer: String? = nil,
+        payPalClientMetadataId: String? = nil,
+        payPalAuthAssertion: String? = nil
     ) async throws(PayPal.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, PayPal.Order> {
-        try await self.contract.v2.checkout.orders.capture(id: self.id, headers, request)
+        try await self.contract.v2.checkout.orders.capture(
+            id: self.id,
+            PayPalContracts.API.V2.Checkout.Orders.Request.CaptureHeaders(
+                payPalRequestId: payPalRequestId,
+                prefer: prefer,
+                payPalClientMetadataId: payPalClientMetadataId,
+                payPalAuthAssertion: payPalAuthAssertion
+            ),
+            PayPalContracts.API.V2.Checkout.Orders.Request.Capture(paymentSource: paymentSource)
+        )
     }
 
     public func trackReply(
-        _ headers: PayPalContracts.API.V2.Checkout.Orders.Request.TrackHeaders,
-        _ request: PayPalContracts.API.V2.Checkout.Orders.Request.Track
+        trackingNumber: String,
+        carrier: String,
+        captureId: String,
+        carrierNameOther: String? = nil,
+        notifyPayer: Bool? = nil,
+        items: [PayPal.TrackerItem]? = nil,
+        payPalAuthAssertion: String? = nil
     ) async throws(PayPal.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, PayPal.Order> {
-        try await self.contract.v2.checkout.orders.track(id: self.id, headers, request)
+        try await self.contract.v2.checkout.orders.track(
+            id: self.id,
+            PayPalContracts.API.V2.Checkout.Orders.Request.TrackHeaders(payPalAuthAssertion: payPalAuthAssertion),
+            PayPalContracts.API.V2.Checkout.Orders.Request.Track(
+                trackingNumber: trackingNumber,
+                carrier: carrier,
+                captureId: captureId,
+                carrierNameOther: carrierNameOther,
+                notifyPayer: notifyPayer,
+                items: items
+            )
+        )
     }
 }

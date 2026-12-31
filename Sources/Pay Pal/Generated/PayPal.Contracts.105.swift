@@ -54,17 +54,23 @@ extension PayPal.Path.V1.Billing.Subscription {
         try await self.contract.v1.billing.subscriptions.activate(id: self.id, PayPalContracts.API.V1.Billing.Subscriptions.Request.Activate(reason: reason))
     }
 
-    public func capture(
-        _ headers: PayPalContracts.API.V1.Billing.Subscriptions.Request.CaptureHeaders,
-        _ request: PayPalContracts.API.V1.Billing.Subscriptions.Request.Capture
-    ) async throws(PayPal.Failure) -> PayPalContracts.API.V1.Billing.Subscriptions.Reply.CaptureReply {
-        try await self.contract.v1.billing.subscriptions.capture(id: self.id, headers, request).body
+    public func capture(note: String, amount: PayPal.Money, payPalRequestId: String? = nil) async throws(PayPal.Failure) -> PayPalContracts.API.V1.Billing.Subscriptions.Reply.CaptureReply {
+        try await self.contract.v1.billing.subscriptions.capture(
+            id: self.id,
+            PayPalContracts.API.V1.Billing.Subscriptions.Request.CaptureHeaders(payPalRequestId: payPalRequestId),
+            PayPalContracts.API.V1.Billing.Subscriptions.Request.Capture(note: note, amount: amount)
+        ).body
     }
 
     public func captureReply(
-        _ headers: PayPalContracts.API.V1.Billing.Subscriptions.Request.CaptureHeaders,
-        _ request: PayPalContracts.API.V1.Billing.Subscriptions.Request.Capture
+        note: String,
+        amount: PayPal.Money,
+        payPalRequestId: String? = nil
     ) async throws(PayPal.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, PayPalContracts.API.V1.Billing.Subscriptions.Reply.CaptureReply> {
-        try await self.contract.v1.billing.subscriptions.capture(id: self.id, headers, request)
+        try await self.contract.v1.billing.subscriptions.capture(
+            id: self.id,
+            PayPalContracts.API.V1.Billing.Subscriptions.Request.CaptureHeaders(payPalRequestId: payPalRequestId),
+            PayPalContracts.API.V1.Billing.Subscriptions.Request.Capture(note: note, amount: amount)
+        )
     }
 }

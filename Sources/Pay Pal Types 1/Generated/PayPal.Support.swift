@@ -27,12 +27,11 @@ extension PayPal.Indirect {
 extension PayPal.Indirect.Codec {
     public typealias Input = JSON.Span.Stream
     public typealias Output = PayPal.Indirect<Value>
-    public typealias Buffer = [UInt8]
     public typealias Failure = JSON.Error
 
     public func parse(_ input: inout JSON.Span.Stream) throws(JSON.Error) -> PayPal.Indirect<Value> { .init(try Value.coder.parse(&input)) }
 
-    public func serialize(_ output: borrowing PayPal.Indirect<Value>, into buffer: inout [UInt8]) throws(JSON.Error) {
+    public func serialize(_ output: borrowing PayPal.Indirect<Value>, into buffer: inout Buffer) throws(JSON.Error) {
         try Value.coder.serialize(output.value, into: &buffer)
     }
 }

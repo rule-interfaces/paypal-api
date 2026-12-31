@@ -14,16 +14,50 @@ extension PayPal.Path.V2.Checkout {
 
 extension PayPal.Path.V2.Checkout.Orders {
     public func create(
-        _ headers: PayPalContracts.API.V2.Checkout.Orders.Request.CreateHeaders,
-        _ request: PayPalContracts.API.V2.Checkout.Orders.Request.Create
+        intent: PayPalContracts.API.V2.Checkout.Orders.Request.Create.Intent,
+        purchaseUnits: [PayPal.PurchaseUnitRequest],
+        payer: PayPal.Payer? = nil,
+        paymentSource: PayPal.Indirect<PayPal.PaymentSource>? = nil,
+        applicationContext: PayPal.OrderApplicationContext? = nil,
+        payPalRequestId: String? = nil,
+        payPalPartnerAttributionId: String? = nil,
+        payPalClientMetadataId: String? = nil,
+        prefer: String? = nil,
+        payPalAuthAssertion: String? = nil
     ) async throws(PayPal.Failure) -> PayPal.Order {
-        try await self.contract.v2.checkout.orders.create(headers, request).body
+        try await self.contract.v2.checkout.orders.create(
+            PayPalContracts.API.V2.Checkout.Orders.Request.CreateHeaders(
+                payPalRequestId: payPalRequestId,
+                payPalPartnerAttributionId: payPalPartnerAttributionId,
+                payPalClientMetadataId: payPalClientMetadataId,
+                prefer: prefer,
+                payPalAuthAssertion: payPalAuthAssertion
+            ),
+            PayPalContracts.API.V2.Checkout.Orders.Request.Create(intent: intent, purchaseUnits: purchaseUnits, payer: payer, paymentSource: paymentSource, applicationContext: applicationContext)
+        ).body
     }
 
     public func createReply(
-        _ headers: PayPalContracts.API.V2.Checkout.Orders.Request.CreateHeaders,
-        _ request: PayPalContracts.API.V2.Checkout.Orders.Request.Create
+        intent: PayPalContracts.API.V2.Checkout.Orders.Request.Create.Intent,
+        purchaseUnits: [PayPal.PurchaseUnitRequest],
+        payer: PayPal.Payer? = nil,
+        paymentSource: PayPal.Indirect<PayPal.PaymentSource>? = nil,
+        applicationContext: PayPal.OrderApplicationContext? = nil,
+        payPalRequestId: String? = nil,
+        payPalPartnerAttributionId: String? = nil,
+        payPalClientMetadataId: String? = nil,
+        prefer: String? = nil,
+        payPalAuthAssertion: String? = nil
     ) async throws(PayPal.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, PayPal.Order> {
-        try await self.contract.v2.checkout.orders.create(headers, request)
+        try await self.contract.v2.checkout.orders.create(
+            PayPalContracts.API.V2.Checkout.Orders.Request.CreateHeaders(
+                payPalRequestId: payPalRequestId,
+                payPalPartnerAttributionId: payPalPartnerAttributionId,
+                payPalClientMetadataId: payPalClientMetadataId,
+                prefer: prefer,
+                payPalAuthAssertion: payPalAuthAssertion
+            ),
+            PayPalContracts.API.V2.Checkout.Orders.Request.Create(intent: intent, purchaseUnits: purchaseUnits, payer: payer, paymentSource: paymentSource, applicationContext: applicationContext)
+        )
     }
 }

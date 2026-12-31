@@ -14,16 +14,24 @@ extension PayPal.Path.V3.Vault {
 
 extension PayPal.Path.V3.Vault.SetupTokens {
     public func create(
-        _ headers: PayPalContracts.API.V3.Vault.SetupTokens.Request.CreateHeaders,
-        _ request: PayPalContracts.API.V3.Vault.SetupTokens.Request.Create
+        paymentSource: PayPalContracts.API.V3.Vault.SetupTokens.Request.Create.PaymentSource,
+        customer: PayPalContracts.API.V3.Vault.SetupTokens.Request.Create.Customer? = nil,
+        payPalRequestId: String? = nil
     ) async throws(PayPal.Failure) -> PayPal.SetupTokenResponse {
-        try await self.contract.v3.vault.setupTokens.create(headers, request).body
+        try await self.contract.v3.vault.setupTokens.create(
+            PayPalContracts.API.V3.Vault.SetupTokens.Request.CreateHeaders(payPalRequestId: payPalRequestId),
+            PayPalContracts.API.V3.Vault.SetupTokens.Request.Create(paymentSource: paymentSource, customer: customer)
+        ).body
     }
 
     public func createReply(
-        _ headers: PayPalContracts.API.V3.Vault.SetupTokens.Request.CreateHeaders,
-        _ request: PayPalContracts.API.V3.Vault.SetupTokens.Request.Create
+        paymentSource: PayPalContracts.API.V3.Vault.SetupTokens.Request.Create.PaymentSource,
+        customer: PayPalContracts.API.V3.Vault.SetupTokens.Request.Create.Customer? = nil,
+        payPalRequestId: String? = nil
     ) async throws(PayPal.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, PayPal.SetupTokenResponse> {
-        try await self.contract.v3.vault.setupTokens.create(headers, request)
+        try await self.contract.v3.vault.setupTokens.create(
+            PayPalContracts.API.V3.Vault.SetupTokens.Request.CreateHeaders(payPalRequestId: payPalRequestId),
+            PayPalContracts.API.V3.Vault.SetupTokens.Request.Create(paymentSource: paymentSource, customer: customer)
+        )
     }
 }

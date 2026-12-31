@@ -28,7 +28,7 @@
                 return HTTP.Router.Response(status: .created, headers: [], content: #"{"id":"PROD-1"}"#.utf8.map(Byte.init(bitPattern:)))
             }
             let client = try PayPal.client(in: environment, token: "token", over: network)
-            _ = try await PayPal.Path(PayPal.API(over: client)).v1.catalogs.products.create(.init(), .init(name: "Video Streaming Service", type: .service))
+            _ = try await PayPal.Path(PayPal.API(over: client)).v1.catalogs.products.create(name: "Video Streaming Service", type: .service)
             let request = try #require(asked.withLock { $0.first })
 
             #expect(request.method == .post)

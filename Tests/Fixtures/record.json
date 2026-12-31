@@ -6184,6 +6184,7 @@
     "PayPal.ShippingWithTrackingDetails.Address",
     "PayPal.ShippingWithTrackingDetails.Address.AddressDetails",
     "PayPal.ShippingWithTrackingDetails.Name",
+    "PayPal.ShippingWithTrackingDetails.PhoneNumber",
     "PayPal.ShippingWithTrackingDetails.TypeValue",
     "PayPal.StoredPaymentSource.PaymentInitiator",
     "PayPal.StoredPaymentSource.PaymentType",

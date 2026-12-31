@@ -60,7 +60,7 @@ extension PayPalContracts.API.V2.Payments.Captures {
 }
 
 extension PayPalContracts.API.V2.Payments.Captures.Request {
-    public struct RefundHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct RefundHeaders: Hashable, HTTP.Header.Record {
         public var payPalRequestId: String?
         public var prefer: String?
         public var payPalAuthAssertion: String?

@@ -1,6 +1,7 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import Pay_Pal_Types
+public import Pay_Pal_Types_1
 
 extension PayPal.Path.V1.Billing {
     public struct Plans: Sendable {
@@ -13,24 +14,64 @@ extension PayPal.Path.V1.Billing {
 }
 
 extension PayPal.Path.V1.Billing.Plans {
-    public func list(
-        _ query: PayPalContracts.API.V1.Billing.Plans.Request.ListQuery,
-        _ headers: PayPalContracts.API.V1.Billing.Plans.Request.ListHeaders
-    ) async throws(PayPal.Failure) -> PayPal.PlanCollection {
-        try await self.contract.v1.billing.plans.list(query, headers)
+    public func list(productId: String? = nil, pageSize: Int64? = nil, page: Int64? = nil, totalRequired: Bool? = nil, prefer: String? = nil) async throws(PayPal.Failure) -> PayPal.PlanCollection {
+        try await self.contract.v1.billing.plans.list(
+            PayPalContracts.API.V1.Billing.Plans.Request.ListQuery(productId: productId, pageSize: pageSize, page: page, totalRequired: totalRequired),
+            PayPalContracts.API.V1.Billing.Plans.Request.ListHeaders(prefer: prefer)
+        )
     }
 
     public func create(
-        _ headers: PayPalContracts.API.V1.Billing.Plans.Request.CreateHeaders,
-        _ request: PayPalContracts.API.V1.Billing.Plans.Request.Create
+        productId: String,
+        name: String,
+        billingCycles: [PayPal.SubscriptionBillingCycle],
+        paymentPreferences: PayPal.PaymentPreferences,
+        status: PayPalContracts.API.V1.Billing.Plans.Request.Create.Status? = nil,
+        description: String? = nil,
+        taxes: PayPal.Taxes? = nil,
+        quantitySupported: Bool? = nil,
+        prefer: String? = nil,
+        payPalRequestId: String? = nil
     ) async throws(PayPal.Failure) -> PayPal.SubscriptionPlan {
-        try await self.contract.v1.billing.plans.create(headers, request).body
+        try await self.contract.v1.billing.plans.create(
+            PayPalContracts.API.V1.Billing.Plans.Request.CreateHeaders(prefer: prefer, payPalRequestId: payPalRequestId),
+            PayPalContracts.API.V1.Billing.Plans.Request.Create(
+                productId: productId,
+                name: name,
+                billingCycles: billingCycles,
+                paymentPreferences: paymentPreferences,
+                status: status,
+                description: description,
+                taxes: taxes,
+                quantitySupported: quantitySupported
+            )
+        ).body
     }
 
     public func createReply(
-        _ headers: PayPalContracts.API.V1.Billing.Plans.Request.CreateHeaders,
-        _ request: PayPalContracts.API.V1.Billing.Plans.Request.Create
+        productId: String,
+        name: String,
+        billingCycles: [PayPal.SubscriptionBillingCycle],
+        paymentPreferences: PayPal.PaymentPreferences,
+        status: PayPalContracts.API.V1.Billing.Plans.Request.Create.Status? = nil,
+        description: String? = nil,
+        taxes: PayPal.Taxes? = nil,
+        quantitySupported: Bool? = nil,
+        prefer: String? = nil,
+        payPalRequestId: String? = nil
     ) async throws(PayPal.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, PayPal.SubscriptionPlan> {
-        try await self.contract.v1.billing.plans.create(headers, request)
+        try await self.contract.v1.billing.plans.create(
+            PayPalContracts.API.V1.Billing.Plans.Request.CreateHeaders(prefer: prefer, payPalRequestId: payPalRequestId),
+            PayPalContracts.API.V1.Billing.Plans.Request.Create(
+                productId: productId,
+                name: name,
+                billingCycles: billingCycles,
+                paymentPreferences: paymentPreferences,
+                status: status,
+                description: description,
+                taxes: taxes,
+                quantitySupported: quantitySupported
+            )
+        )
     }
 }

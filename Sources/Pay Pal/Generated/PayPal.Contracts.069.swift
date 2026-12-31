@@ -1,4 +1,5 @@
 public import Pay_Pal_Types
+public import Pay_Pal_Types_1
 
 extension PayPal.Path.V2.Payments {
     public struct FindEligibleMethods: Sendable {
@@ -12,9 +13,16 @@ extension PayPal.Path.V2.Payments {
 
 extension PayPal.Path.V2.Payments.FindEligibleMethods {
     public func find(
-        _ headers: PayPalContracts.API.V2.Payments.FindEligibleMethods.Request.FindHeaders,
-        _ request: PayPalContracts.API.V2.Payments.FindEligibleMethods.Request.Find
+        customer: PayPal.FindEligibleMethodsRequestCustomer? = nil,
+        purchaseUnits: [PayPal.EligibilityPurchaseUnitRequest]? = nil,
+        preferences: PayPal.FindEligibleMethodsRequestPreferences? = nil,
+        payPalAuthAssertion: String? = nil,
+        userAgent: String? = nil,
+        payPalClientMetadataId: String? = nil
     ) async throws(PayPal.Failure) -> PayPal.FindEligibleMethodsResponse {
-        try await self.contract.v2.payments.findEligibleMethods.find(headers, request)
+        try await self.contract.v2.payments.findEligibleMethods.find(
+            PayPalContracts.API.V2.Payments.FindEligibleMethods.Request.FindHeaders(payPalAuthAssertion: payPalAuthAssertion, userAgent: userAgent, payPalClientMetadataId: payPalClientMetadataId),
+            PayPalContracts.API.V2.Payments.FindEligibleMethods.Request.Find(customer: customer, purchaseUnits: purchaseUnits, preferences: preferences)
+        )
     }
 }

@@ -133,7 +133,7 @@ extension PayPalContracts.API.V1.Billing.Plans.Request {
 }
 
 extension PayPalContracts.API.V1.Billing.Plans.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var prefer: String?
 
         public init(prefer: String? = nil) {
@@ -143,7 +143,7 @@ extension PayPalContracts.API.V1.Billing.Plans.Request {
 }
 
 extension PayPalContracts.API.V1.Billing.Plans.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var prefer: String?
         public var payPalRequestId: String?
 

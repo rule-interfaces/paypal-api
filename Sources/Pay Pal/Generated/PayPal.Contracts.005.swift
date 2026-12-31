@@ -101,7 +101,7 @@ extension PayPalContracts.API.V2.Payments.Authorizations {
 }
 
 extension PayPalContracts.API.V2.Payments.Authorizations.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var payPalAuthAssertion: String?
 
         public init(payPalAuthAssertion: String? = nil) {
@@ -111,7 +111,7 @@ extension PayPalContracts.API.V2.Payments.Authorizations.Request {
 }
 
 extension PayPalContracts.API.V2.Payments.Authorizations.Request {
-    public struct CaptureHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CaptureHeaders: Hashable, HTTP.Header.Record {
         public var payPalRequestId: String?
         public var prefer: String?
         public var payPalAuthAssertion: String?
@@ -153,7 +153,7 @@ extension PayPalContracts.API.V2.Payments.Authorizations.Request {
 }
 
 extension PayPalContracts.API.V2.Payments.Authorizations.Request {
-    public struct ReauthorizeHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReauthorizeHeaders: Hashable, HTTP.Header.Record {
         public var payPalRequestId: String?
         public var prefer: String?
         public var payPalAuthAssertion: String?
@@ -178,7 +178,7 @@ extension PayPalContracts.API.V2.Payments.Authorizations.Request {
 }
 
 extension PayPalContracts.API.V2.Payments.Authorizations.Request {
-    public struct VoidHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct VoidHeaders: Hashable, HTTP.Header.Record {
         public var payPalAuthAssertion: String?
         public var payPalRequestId: String?
         public var prefer: String?

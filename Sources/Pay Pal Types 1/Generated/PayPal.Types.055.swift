@@ -1,4 +1,7 @@
+public import Coder
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 
 extension PayPal {
@@ -54,15 +57,15 @@ extension PayPal.Crypto {
         public var brandName: String?
         public var locale: String?
         public var shippingPreference: PayPal.Crypto.ExperienceContext.ShippingPreference?
-        public var returnUrl: String?
-        public var cancelUrl: String?
+        public var returnUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var cancelUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
 
         public init(
             brandName: String? = nil,
             locale: String? = nil,
             shippingPreference: PayPal.Crypto.ExperienceContext.ShippingPreference? = nil,
-            returnUrl: String? = nil,
-            cancelUrl: String? = nil
+            returnUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            cancelUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil
         ) {
             self.brandName = brandName
             self.locale = locale

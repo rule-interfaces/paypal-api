@@ -157,7 +157,7 @@ extension PayPalContracts.API.V2.Checkout.Orders {
 }
 
 extension PayPalContracts.API.V2.Checkout.Orders.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var payPalRequestId: String?
         public var payPalPartnerAttributionId: String?
         public var payPalClientMetadataId: String?
@@ -212,7 +212,7 @@ extension PayPalContracts.API.V2.Checkout.Orders.Request {
 }
 
 extension PayPalContracts.API.V2.Checkout.Orders.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var payPalAuthAssertion: String?
 
         public init(payPalAuthAssertion: String? = nil) {
@@ -222,7 +222,7 @@ extension PayPalContracts.API.V2.Checkout.Orders.Request {
 }
 
 extension PayPalContracts.API.V2.Checkout.Orders.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var payPalAuthAssertion: String?
 
         public init(payPalAuthAssertion: String? = nil) {
@@ -232,7 +232,7 @@ extension PayPalContracts.API.V2.Checkout.Orders.Request {
 }
 
 extension PayPalContracts.API.V2.Checkout.Orders.Request {
-    public struct ConfirmPaymentSourceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ConfirmPaymentSourceHeaders: Hashable, HTTP.Header.Record {
         public var payPalClientMetadataId: String?
         public var payPalAuthAssertion: String?
         public var prefer: String?
@@ -259,7 +259,7 @@ extension PayPalContracts.API.V2.Checkout.Orders.Request {
 }
 
 extension PayPalContracts.API.V2.Checkout.Orders.Request {
-    public struct AuthorizeHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct AuthorizeHeaders: Hashable, HTTP.Header.Record {
         public var payPalRequestId: String?
         public var prefer: String?
         public var payPalClientMetadataId: String?
@@ -286,7 +286,7 @@ extension PayPalContracts.API.V2.Checkout.Orders.Request {
 }
 
 extension PayPalContracts.API.V2.Checkout.Orders.Request {
-    public struct CaptureHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CaptureHeaders: Hashable, HTTP.Header.Record {
         public var payPalRequestId: String?
         public var prefer: String?
         public var payPalClientMetadataId: String?
@@ -313,7 +313,7 @@ extension PayPalContracts.API.V2.Checkout.Orders.Request {
 }
 
 extension PayPalContracts.API.V2.Checkout.Orders.Request {
-    public struct TrackHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct TrackHeaders: Hashable, HTTP.Header.Record {
         public var payPalAuthAssertion: String?
 
         public init(payPalAuthAssertion: String? = nil) {

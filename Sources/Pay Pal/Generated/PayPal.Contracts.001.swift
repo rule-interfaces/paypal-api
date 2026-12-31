@@ -41,7 +41,7 @@ extension PayPalContracts.API.V2.Checkout.Orders.Trackers {
 }
 
 extension PayPalContracts.API.V2.Checkout.Orders.Trackers.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var payPalAuthAssertion: String?
 
         public init(payPalAuthAssertion: String? = nil) {

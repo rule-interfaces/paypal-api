@@ -1,4 +1,7 @@
+public import Coder
+public import IETF_RFC_3986
 public import JSON
+import JSON_IETF_RFC_3986
 public import JSON_Macros
 public import Pay_Pal_Types_1
 
@@ -9,8 +12,8 @@ extension PayPal {
         public var locale: String?
         public var shippingPreference: PayPal.PaypalWalletExperienceContext.ShippingPreference?
         public var contactPreference: PayPal.PaypalWalletExperienceContext.ContactPreference?
-        public var returnUrl: String?
-        public var cancelUrl: String?
+        public var returnUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
+        public var cancelUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
         public var appSwitchContext: PayPal.AppSwitchContext?
         public var landingPage: PayPal.PaypalWalletExperienceContext.LandingPage?
         public var userAction: PayPal.PaypalWalletExperienceContext.UserAction?
@@ -22,8 +25,8 @@ extension PayPal {
             locale: String? = nil,
             shippingPreference: PayPal.PaypalWalletExperienceContext.ShippingPreference? = nil,
             contactPreference: PayPal.PaypalWalletExperienceContext.ContactPreference? = nil,
-            returnUrl: String? = nil,
-            cancelUrl: String? = nil,
+            returnUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
+            cancelUrl: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil,
             appSwitchContext: PayPal.AppSwitchContext? = nil,
             landingPage: PayPal.PaypalWalletExperienceContext.LandingPage? = nil,
             userAction: PayPal.PaypalWalletExperienceContext.UserAction? = nil,

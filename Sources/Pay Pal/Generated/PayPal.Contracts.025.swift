@@ -94,7 +94,7 @@ extension PayPalContracts.API.V3.Vault.PaymentTokens.Request {
 }
 
 extension PayPalContracts.API.V3.Vault.PaymentTokens.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var payPalRequestId: String?
 
         public init(payPalRequestId: String? = nil) {

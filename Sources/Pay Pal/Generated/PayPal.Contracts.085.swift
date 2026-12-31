@@ -71,10 +71,45 @@ extension PayPal.Path.V2.Invoicing.Invoice {
     public func get() async throws(PayPal.Failure) -> PayPal.Invoice { try await self.contract.v2.invoicing.invoices.get(invoiceId: self.invoiceId) }
 
     public func replace(
-        _ query: PayPalContracts.API.V2.Invoicing.Invoices.Request.ReplaceQuery,
-        _ request: PayPalContracts.API.V2.Invoicing.Invoices.Request.Replace
+        detail: PayPal.InvoiceDetail,
+        sendToRecipient: Bool? = nil,
+        sendToInvoicer: Bool? = nil,
+        id: String? = nil,
+        parentId: String? = nil,
+        status: PayPalContracts.API.V2.Invoicing.Invoices.Request.Replace.Status? = nil,
+        invoicer: PayPal.InvoicerInfo? = nil,
+        primaryRecipients: [PayPal.RecipientInfo]? = nil,
+        additionalRecipients: [String]? = nil,
+        items: [PayPal.InvoicingItem]? = nil,
+        configuration: PayPal.Configuration? = nil,
+        amount: PayPal.AmountSummaryDetail? = nil,
+        dueAmount: PayPal.Money? = nil,
+        gratuity: PayPal.Money? = nil,
+        payments: PayPal.Payments? = nil,
+        refunds: PayPal.Refunds? = nil,
+        links: [PayPal.VaultLinkDescription]? = nil
     ) async throws(PayPal.Failure) -> PayPal.Invoice {
-        try await self.contract.v2.invoicing.invoices.replace(invoiceId: self.invoiceId, query, request)
+        try await self.contract.v2.invoicing.invoices.replace(
+            invoiceId: self.invoiceId,
+            PayPalContracts.API.V2.Invoicing.Invoices.Request.ReplaceQuery(sendToRecipient: sendToRecipient, sendToInvoicer: sendToInvoicer),
+            PayPalContracts.API.V2.Invoicing.Invoices.Request.Replace(
+                detail: detail,
+                id: id,
+                parentId: parentId,
+                status: status,
+                invoicer: invoicer,
+                primaryRecipients: primaryRecipients,
+                additionalRecipients: additionalRecipients,
+                items: items,
+                configuration: configuration,
+                amount: amount,
+                dueAmount: dueAmount,
+                gratuity: gratuity,
+                payments: payments,
+                refunds: refunds,
+                links: links
+            )
+        )
     }
 
     public func delete() async throws(PayPal.Failure) { try await self.contract.v2.invoicing.invoices.delete(invoiceId: self.invoiceId) }

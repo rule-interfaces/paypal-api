@@ -42,7 +42,7 @@ extension PayPalContracts.API.V2.Payments.FindEligibleMethods {
 }
 
 extension PayPalContracts.API.V2.Payments.FindEligibleMethods.Request {
-    public struct FindHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct FindHeaders: Hashable, HTTP.Header.Record {
         public var payPalAuthAssertion: String?
         public var userAgent: String?
         public var payPalClientMetadataId: String?

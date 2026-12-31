@@ -1,4 +1,5 @@
 public import Pay_Pal_Types
+public import Pay_Pal_Types_1
 
 extension PayPal.Path.V1.Payments {
     public struct Payouts: Sendable {
@@ -11,10 +12,10 @@ extension PayPal.Path.V1.Payments {
 }
 
 extension PayPal.Path.V1.Payments.Payouts {
-    public func create(
-        _ headers: PayPalContracts.API.V1.Payments.Payouts.Request.CreateHeaders,
-        _ request: PayPalContracts.API.V1.Payments.Payouts.Request.Create
-    ) async throws(PayPal.Failure) -> PayPal.Payout {
-        try await self.contract.v1.payments.payouts.create(headers, request)
+    public func create(senderBatchHeader: PayPal.SenderBatchHeader, items: [PayPal.PayoutItemRequest], payPalRequestId: String? = nil) async throws(PayPal.Failure) -> PayPal.Payout {
+        try await self.contract.v1.payments.payouts.create(
+            PayPalContracts.API.V1.Payments.Payouts.Request.CreateHeaders(payPalRequestId: payPalRequestId),
+            PayPalContracts.API.V1.Payments.Payouts.Request.Create(senderBatchHeader: senderBatchHeader, items: items)
+        )
     }
 }

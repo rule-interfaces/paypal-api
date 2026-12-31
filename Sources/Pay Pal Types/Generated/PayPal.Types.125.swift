@@ -8,7 +8,7 @@ extension PayPal {
     public struct ShippingWithTrackingDetails: Hashable, Sendable, JSON.Coded {
         public var name: PayPal.ShippingWithTrackingDetails.Name?
         public var emailAddress: String?
-        public var phoneNumber: PayPal.PhoneWithNationalRequiredAndCountryCode?
+        public var phoneNumber: PayPal.ShippingWithTrackingDetails.PhoneNumber?
         public var type: PayPal.ShippingWithTrackingDetails.TypeValue?
         public var options: [PayPal.ShippingOption]?
         public var address: PayPal.ShippingWithTrackingDetails.Address?
@@ -17,7 +17,7 @@ extension PayPal {
         public init(
             name: PayPal.ShippingWithTrackingDetails.Name? = nil,
             emailAddress: String? = nil,
-            phoneNumber: PayPal.PhoneWithNationalRequiredAndCountryCode? = nil,
+            phoneNumber: PayPal.ShippingWithTrackingDetails.PhoneNumber? = nil,
             type: PayPal.ShippingWithTrackingDetails.TypeValue? = nil,
             options: [PayPal.ShippingOption]? = nil,
             address: PayPal.ShippingWithTrackingDetails.Address? = nil,
@@ -97,6 +97,21 @@ extension PayPal.ShippingWithTrackingDetails {
             self.middleName = middleName
             self.suffix = suffix
             self.fullName = fullName
+        }
+    }
+}
+
+extension PayPal.ShippingWithTrackingDetails {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct PhoneNumber: Hashable, Sendable, JSON.Coded {
+        public var countryCode: String
+        public var nationalNumber: String
+        public var extensionNumber: String?
+
+        public init(countryCode: String, nationalNumber: String, extensionNumber: String? = nil) {
+            self.countryCode = countryCode
+            self.nationalNumber = nationalNumber
+            self.extensionNumber = extensionNumber
         }
     }
 }

@@ -64,7 +64,7 @@ extension `PayPal.API Tests` {
 
         #expect(try PayPal.API.router.request(for: call).target.reference == "/v2/checkout/orders/5O190127TN364715T")
         #expect(try PayPal.API.Laws.reads(call))
-        #expect(try await order.v2.checkout.order("5O190127TN364715T").get(.init(), .init()).id == "5O190127TN364715T")
+        #expect(try await order.v2.checkout.order("5O190127TN364715T").get().id == "5O190127TN364715T")
     }
 
     @Test

@@ -83,6 +83,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Pay Pal Types"),
                 .target(name: "Pay Pal Types 1"),
+                .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),

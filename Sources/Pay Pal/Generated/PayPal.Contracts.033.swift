@@ -97,7 +97,7 @@ extension PayPalContracts.API.V1.Catalogs.Products.Request {
 }
 
 extension PayPalContracts.API.V1.Catalogs.Products.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var prefer: String?
         public var payPalRequestId: String?
 
