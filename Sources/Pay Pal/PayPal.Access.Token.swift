@@ -1,7 +1,7 @@
 public import Pay_Pal_Types_1
 
 extension PayPal.Access {
-    @frozen public struct Token: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Token: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {

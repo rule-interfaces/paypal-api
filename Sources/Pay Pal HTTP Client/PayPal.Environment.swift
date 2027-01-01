@@ -3,7 +3,7 @@
     public import Pay_Pal
 
     extension PayPal {
-        @frozen public enum Environment: Hashable, Sendable {
+        @frozen public enum Environment: Hashable {
             case sandbox
             case live
         }
