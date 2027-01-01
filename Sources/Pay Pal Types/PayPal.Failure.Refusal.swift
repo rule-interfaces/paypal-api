@@ -52,13 +52,13 @@ extension PayPal.Failure.Refusal: Coding {
             details: issues.isEmpty ? nil : issues.map { .init(issue: $0) },
             trace: debugID
         )
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try PayPal.Failure.Explanation.coder.serialize(explanation, into: &text)
+            text = try PayPal.Failure.Explanation.coder.serialize(explanation)
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
