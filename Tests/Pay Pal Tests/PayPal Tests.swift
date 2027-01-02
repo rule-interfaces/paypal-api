@@ -25,7 +25,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .created, headers: [], content: #"{"id":"PROD-1"}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .created, headers: [], content: [Byte](utf8: #"{"id":"PROD-1"}"#))
             }
             let client = try PayPal.client(in: environment, token: "token", over: network)
             _ = try await PayPal.Path(PayPal.API(over: client)).v1.catalogs.products.create(name: "Video Streaming Service", type: .service)
@@ -36,7 +36,7 @@
             #expect(request.headers[.authorization].map(\.text) == ["Bearer token"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
             #expect(
-                Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                Swift::String(decoding: request.content ?? [], as: UTF8.self)
                     == #"{"name":"Video Streaming Service","type":"SERVICE"}"#
             )
         }

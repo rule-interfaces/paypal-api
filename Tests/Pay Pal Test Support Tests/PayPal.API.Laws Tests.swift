@@ -10,7 +10,7 @@ extension `PayPal.API.Laws Tests` {
         let call: PayPal.API.Call = .v1(.catalogs(.products(.get(.init(productId: "PROD-1")))))
         let api = PayPal.API(sending: { request in
             guard request.target.reference == "/v1/catalogs/products/PROD-1" else { return HTTP.Router.Response(status: .notFound) }
-            return HTTP.Router.Response(status: .ok, headers: [], content: #"{"id":"PROD-1"}"#.utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"id":"PROD-1"}"#))
         })
 
         #expect(try PayPal.API.router.request(for: call).target.reference == "/v1/catalogs/products/PROD-1")
